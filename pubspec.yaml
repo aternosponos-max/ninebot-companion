@@ -1,0 +1,26 @@
+name: ninebot_companion
+description: Cross-platform Ninebot companion with a safe demo mode.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^2.5.1
+  shared_preferences: ^2.2.3
+  fl_chart: ^0.68.0
+  flutter_blue_plus: ^1.32.12
+  flutter_blue_plus_platform_interface: ^7.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

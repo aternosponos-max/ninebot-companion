@@ -1,0 +1,62 @@
+uart sniffer data:
+https://pastebin.com/L1uiKpre
+https://pastebin.com/czyyV6EU
+https://pastebin.com/yk0Tj0Jb
+https://pastebin.com/DXuBHLX6
+
+message from BLE to ESC:
+Const Lg As Ad Cm ar  __argc[Lg]___ hash
+5A A5 05 21 20 65 00 04 2E 29 00 00 F9 FE
+5AA5 - const
+05 - length of packet data
+21 20 head to esc
+65 00 command(write register 0x00?)
+04 length of command arg
+2E Accelerate value (min)
+29 Brake value		(min)
+F9Fe hash
+
+5A A5 05 21 20 65 00 04 2C 29 00 00 FB FE
+the same
+
+
+5A A5 07 21 20 64 00 06 2C 29 00 00 07 01 F0 FE
+command 64 00
+06 length of command arg
+2C 29 Accelerate and brake rate (min)
+00 00 ????
+07 01 ping ESC??
+hash
+After that ESC must answer:
+5A A5 06 20 21 64 00 05 64 00 00 1D 00 CE FE
+5AA5 - const
+06 - length of packet data
+20 21 esc to head
+64 00 command(write register 0x00?)
+05 length of command arg
+64 00 Battery?
+1D 00 Speed?
+CEFE hash
+
+5A A5 05 21 20 65 00 04 2C 29 00 00 FB FE
+5A A5 05 21 20 65 00
+collisions, lol
+5A A5 05 21 20 65 00 04 2C 29 00 00 FB FE
+5A A5 07 21 20 64 00 06 2C 29 00 00 07 01 F0 FE
+5A A5 06 20 21 64 00 05 64 00 00 1B 00 D0 FE
+5A A5 05 21 20 65 00 04 2C 29 00 00 FB FE
+
+
+startup communication:
+5A A5 05 21 20 65 00 04 2A 29 00
+5A A5 05 21 20 65 00 04 2A 2A 00 00 FC FE	
+5A A5 07 21 20 64 00 06 2A 29 00 00 07 01 F2 FE
+5A A5 05 21 20 65 00 04 2A 29 00 00 FD FE
+5A A5 05 21 20 65 collision because of ESC pong, lol?
+5A A5 05 21 20 65 00 04 2A 2A 00 00 FC FE
+5A A5 07 21 20 64 00 06 2A 29 00 00 07 01 F2 FE (this blok repeated, contain 41 line) // ping esc
+5A A5 06 20 21 64 00 04 00 00 00 00 00 50 FF	// register 0x00 clear?
+5A A5 00 20 21 01 00 BD FF ++++++++++
+   esc to head, read register 00
+5A A5 0D 21 20 04 00 6A 6F 68 6E 73 63 6F 6F 74 65 72 00 00 FF FA
+   head to esc, command 04!!! arg=00, "johnscooter", 00 00 hash

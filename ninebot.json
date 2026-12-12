@@ -1,0 +1,35 @@
+{
+  "brand": "Segway-Ninebot",
+  "family": "ES / G30 / F / E series",
+  "models": ["ES1", "ES2", "ES4", "G30 (Max)", "F20", "F25", "F30", "F40", "E22", "E25", "E45"],
+  "source": "open reverse engineering (nootnooot segway-ninebot-ble, ub4raf/Ninebot-PROTOCOL, ScooterHacking nbdoc.pdf). NOT XiaoDash backend data.",
+  "transport": {
+    "service": "6e400001-...-006e-696e65626f74 (Ninebot variant of NUS base)",
+    "frame": {
+      "format": "5A A5 LEN SRC DST CMD ARG [PAYLOAD] CK0 CK1",
+      "boards": {"ESC_master": "0x20", "dashboard_DIS": "0x21", "internal_battery": "0x22", "external_battery": "0x23", "phone_BLE": "0x3E"},
+      "doc_board_ids": {"DIS": "0x01", "MCU": "0x02", "BLE": "0x04", "VCU_ECU": "0x09"},
+      "read_cmd": "0x01 (CMD_CMAP_RD)",
+      "write_cmd": "0x02 (CMD_CMAP_WR, with reply)"
+    },
+    "encryption": "newer models use NinebotCrypto (AES-128, 3-phase handshake); older ES use plaintext"
+  },
+  "registers": [
+    {"reg": "0x10", "name": "serial",          "access": "R",   "type": "string", "len": 14, "units": "ASCII",        "confidence": "high"},
+    {"reg": "0x1A", "name": "dashboard_fw",    "access": "R",   "type": "uint16",  "units": "version",               "confidence": "high"},
+    {"reg": "0x26", "name": "current_speed",   "access": "R",   "type": "uint16",  "units": "0.1 km/h",              "confidence": "high"},
+    {"reg": "0x28", "name": "mcu_fw",          "access": "R",   "type": "uint16",  "units": "version",               "confidence": "high"},
+    {"reg": "0x48", "name": "rated_max_speed", "access": "R",   "type": "uint16",  "units": "0.1 km/h",              "confidence": "high"},
+    {"reg": "0x4C", "name": "ecu_fw",          "access": "R",   "type": "uint16",  "units": "version",               "confidence": "medium"},
+    {"reg": "0x74", "name": "riding_mode",     "access": "R/W", "type": "uint8",   "units": "0=eco 1=drive 2=sport", "tuning": true, "confidence": "medium"},
+    {"reg": "0x93", "name": "speed_limit",     "access": "R/W", "type": "uint16",  "units": "0.1 km/h",              "tuning": true, "confidence": "high"},
+    {"reg": "0xB5", "name": "battery_percent", "access": "R",   "type": "uint16",  "units": "%",                     "confidence": "high"},
+    {"reg": "0xB7", "name": "total_mileage",   "access": "R",   "type": "uint32",  "units": "0.001 km",              "confidence": "high"},
+    {"reg": "0xB9", "name": "trip_mileage",    "access": "R",   "type": "uint32",  "units": "0.001 km",              "confidence": "high"}
+  ],
+  "tuning_notes": [
+    "Ninebot exposes a real writable speed-limit register (0x93) and riding-mode (0x74), unlike stock M365.",
+    "Deeper limits (motor power, drive-mode curves) on G30/F series are firmware-gated and use CFW flashing.",
+    "Encrypted models require the NinebotCrypto handshake before any register access."
+  ]
+}
